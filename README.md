@@ -17,3 +17,11 @@ dependencyResolutionManagement {
 ```
 
 Earlier versions remain available from Maven Central.
+
+Releases are signed with the `Stream signing GPG key <support@getstream.io>`, available on [keyserver.ubuntu.com](https://keyserver.ubuntu.com) and [keys.openpgp.org](https://keys.openpgp.org). Its fingerprint is:
+
+```
+8D7A 3921 31F5 C43D C622  3BF9 CDED 0C9A 7CB9 25F7
+```
+
+Releases before 2026-11-13 are signed with the previous key, `23FAA776A6D5DC9E`, which was revoked on that date.
