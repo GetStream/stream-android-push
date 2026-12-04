@@ -23,9 +23,9 @@ jobs:
     runs-on: { group: github-public-amd64 }
     steps:
       - name: Check out code
-        uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/gradle-cache@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
         with:
           cache-name: gradle-lint
       - name: spotless
@@ -36,9 +36,9 @@ jobs:
     runs-on: { group: github-public-amd64 }
     steps:
       - name: Check out code
-        uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/gradle-cache@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
         with:
           cache-name: gradle-APICheck
       - name: API check
@@ -49,9 +49,9 @@ jobs:
     runs-on: { group: github-public-amd64 }
     steps:
       - name: Check out code
-        uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/gradle-cache@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
         with:
           cache-name: gradle-build
       - name: Build
@@ -62,15 +62,15 @@ jobs:
     runs-on: { group: github-public-amd64 }
     steps:
       - name: Check out code
-        uses: actions/checkout@v3.1.0
-      - uses: GetStream/android-ci-actions/actions/setup-java@main
-      - uses: GetStream/android-ci-actions/actions/gradle-cache@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: GetStream/android-ci-actions/actions/setup-java@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
+      - uses: GetStream/android-ci-actions/actions/gradle-cache@43fd2c3ad51daa8cfe12a2cd4b30a71645372c62 # main
         with:
           cache-name: gradle-test
       - name: Unit tests
         run: ./gradlew test
       - name: Upload testDebugUnitTest results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: testDebugUnitTest
