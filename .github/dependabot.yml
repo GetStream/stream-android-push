@@ -20,3 +20,7 @@ updates:
     groups:
       gradle:
         patterns: ["*"]
+    ignore:
+      # A new major Gradle version is an upgrade to plan, so only minor and patch releases are proposed.
+      - dependency-name: gradle-wrapper
+        update-types: ["version-update:semver-major"]
