@@ -17,10 +17,14 @@ updates:
       interval: weekly
     cooldown:
       default-days: 4
+    # Only the build tooling is bumped: libraries and the plugins that compile the modules shape the published artifacts.
+    allow:
+      - dependency-name: "gradle-wrapper"
+      - dependency-name: "org.jetbrains.kotlinx.binary-compatibility-validator"
     groups:
       gradle:
         patterns: ["*"]
     ignore:
-      # A new major Gradle version is an upgrade to plan, so only minor and patch releases are proposed.
-      - dependency-name: gradle-wrapper
+      # A new major version is an upgrade to plan, so only minor and patch releases are proposed.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
