@@ -17,7 +17,7 @@ dokka = "1.9.0"
 # Kotlin
 kotlin = "2.0.20"
 # Kotlin Binary Compatibility Validator
-compatibilityValidator = "0.16.3"
+compatibilityValidator = "0.18.2"
 # KSP
 ksp = "2.0.21-1.0.26"
 # Moshi
