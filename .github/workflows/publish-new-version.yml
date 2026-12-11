@@ -41,12 +41,14 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: GetStream/stream-build-conventions-android/.github/workflows/release.yml@8a04423d70cb03e6f6133bc050971fa2fc4a79a3 # v1.7.0
+    uses: GetStream/stream-build-conventions-android/.github/workflows/release.yml@dc26e4efde4a054b08e2a72762ec9a647a60b112 # develop: the sbom input, after v1.8.0
     with:
       release-bot-client-id: ${{ vars.ANDROID_RELEASE_BOT_CLIENT_ID }}
       bump: ${{ inputs.bump }}
       suffix: ${{ inputs.suffix }}
       publish-targets: ${{ inputs.publish-targets }}
+      # A CycloneDX SBOM of the published modules on the GitHub Release.
+      sbom: true
     secrets:
       release-bot-private-key: ${{ secrets.ANDROID_RELEASE_BOT_PRIVATE_KEY }}
       maven-central-username: ${{ secrets.OSSRH_USERNAME }}
