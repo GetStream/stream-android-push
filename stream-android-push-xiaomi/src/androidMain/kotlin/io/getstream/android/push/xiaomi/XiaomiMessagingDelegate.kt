@@ -66,6 +66,9 @@ public object XiaomiMessagingDelegate {
   /**
    * Register new Xiaomi Token.
    *
+   * When you call this from your own [com.xiaomi.mipush.sdk.PushMessageReceiver], call it only when
+   * the token in [miPushCommandMessage] equals [MiPushClient.getRegId], as [ChatXiaomiMessagingReceiver] does.
+   *
    * @param miPushCommandMessage provided by Xiaomi.
    * @param providerName The provider name.
    */

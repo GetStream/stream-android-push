@@ -11,7 +11,7 @@ atomicfu = "0.25.0"
 # Coroutines
 coroutines = "1.9.0"
 # Firebase
-firebaseMessaging = "23.3.1"
+firebaseMessaging = "24.1.2"
 # Dokka
 dokka = "1.9.0"
 # Kotlin
@@ -36,6 +36,7 @@ androidx-material = { module = "com.google.android.material:material", version.r
 androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "startupRuntime" }
 google-firebase-messaging = { module = "com.google.firebase:firebase-messaging", version.ref = "firebaseMessaging" }
 kotlinx-coroutines = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 moshi = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
 stream-log = { group = "io.getstream", name = "stream-log", version.ref = "streamLog" }
 
