@@ -60,4 +60,18 @@ internal class ChatFirebaseMessagingService : FirebaseMessagingService() {
       logger.e(exception) { "[onFirebaseNewToken] error while registering Firebase Token" }
     }
   }
+
+  // Overrides FirebaseMessagingService.onRegistered on Firebase Messaging 25.1.0 and later. Not marked `override`
+  // so this library keeps compiling against older versions.
+  fun onRegistered(installationId: String) {
+    try {
+      if (StreamPushInterceptor.interceptor?.preOnNewToken(PushProvider.FIREBASE) == false) {
+        return
+      }
+
+      FirebaseMessagingDelegate.registerFirebaseInstallationId(installationId, "")
+    } catch (exception: IllegalStateException) {
+      logger.e(exception) { "[onFirebaseRegistered] error while registering Firebase Installation ID" }
+    }
+  }
 }

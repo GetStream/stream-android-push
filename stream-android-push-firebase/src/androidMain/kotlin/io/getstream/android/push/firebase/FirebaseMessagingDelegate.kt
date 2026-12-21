@@ -17,6 +17,7 @@ package io.getstream.android.push.firebase
 
 import com.google.firebase.messaging.RemoteMessage
 import io.getstream.android.push.PushDevice
+import io.getstream.android.push.PushDeviceIdType
 import io.getstream.android.push.PushProvider
 import io.getstream.android.push.delegate.PushDelegateProvider
 import io.getstream.log.StreamLog
@@ -63,12 +64,34 @@ public object FirebaseMessagingDelegate {
     token: String,
     providerName: String
   ) {
+    registerPushDevice(token = token, providerName = providerName, idType = null)
+  }
+
+  /**
+   * Register a new Firebase Installation ID (FID).
+   *
+   * Call it from `FirebaseMessagingService.onRegistered` when the app turns on Firebase's FID mode
+   * (`firebase_messaging_installation_id_enabled`), which stops Firebase from returning registration tokens.
+   *
+   * @param installationId The Firebase Installation ID provided by Firebase.
+   * @param providerName The provider name.
+   */
+  @JvmStatic
+  public fun registerFirebaseInstallationId(
+    installationId: String,
+    providerName: String
+  ) {
+    registerPushDevice(token = installationId, providerName = providerName, idType = PushDeviceIdType.FID)
+  }
+
+  private fun registerPushDevice(token: String, providerName: String, idType: PushDeviceIdType?) {
     (providerName.takeUnless { it.isBlank() } ?: fallbackProviderName)
       ?.let {
         PushDevice(
           token = token,
           pushProvider = PushProvider.FIREBASE,
-          providerName = it
+          providerName = it,
+          idType = idType
         )
       }
       ?.let {
