@@ -16,6 +16,7 @@
 package io.getstream.android.push.xiaomi
 
 import android.content.Context
+import com.xiaomi.mipush.sdk.MiPushClient
 import com.xiaomi.mipush.sdk.MiPushCommandMessage
 import com.xiaomi.mipush.sdk.MiPushMessage
 import com.xiaomi.mipush.sdk.PushMessageReceiver
@@ -71,7 +72,15 @@ public class ChatXiaomiMessagingReceiver : PushMessageReceiver() {
     context: Context,
     miPushCommandMessage: MiPushCommandMessage
   ) {
-    logger.d { "[onReceiveXiaomiRegisterResult] miPushCommandMessage: $miPushCommandMessage" }
+    logger.d {
+      "[onReceiveXiaomiRegisterResult] command: ${miPushCommandMessage.command}, " +
+        "resultCode: ${miPushCommandMessage.resultCode}"
+    }
+    val token = miPushCommandMessage.commandArguments?.firstOrNull()
+    if (!isCurrentRegistration(token, MiPushClient.getRegId(context))) {
+      logger.d { "[onReceiveRegisterResult] ignored a register result that doesn't match the current Xiaomi registration" }
+      return
+    }
     try {
       if (StreamPushInterceptor.interceptor != null) {
         if (StreamPushInterceptor.interceptor?.preOnNewToken(PushProvider.XIAOMI) == false) {
@@ -85,3 +94,15 @@ public class ChatXiaomiMessagingReceiver : PushMessageReceiver() {
     }
   }
 }
+
+/**
+ * Whether a register result carries the registration ID that the Xiaomi SDK currently holds.
+ *
+ * The Xiaomi SDK stores the new registration ID before it delivers the register result, so a result
+ * whose token differs from [currentRegId] doesn't come from the current registration.
+ *
+ * @param token The registration ID carried by the register result.
+ * @param currentRegId The registration ID returned by [MiPushClient.getRegId].
+ */
+internal fun isCurrentRegistration(token: String?, currentRegId: String?): Boolean =
+  !token.isNullOrEmpty() && token == currentRegId

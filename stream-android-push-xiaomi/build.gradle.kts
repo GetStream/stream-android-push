@@ -87,6 +87,11 @@ kotlin {
                 implementation(libs.moshi)
             }
         }
+        getByName("androidUnitTest") {
+            dependencies {
+                implementation(libs.kotlin.test.junit)
+            }
+        }
     }
 
     explicitApi()
