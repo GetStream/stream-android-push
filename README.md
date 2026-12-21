@@ -25,3 +25,7 @@ Releases are signed with the `Stream signing GPG key <support@getstream.io>`, av
 ```
 
 Releases before 2026-11-13 are signed with the previous key, `23FAA776A6D5DC9E`, which was revoked on that date.
+
+## Firebase
+
+`stream-android-push-firebase` depends on Firebase Messaging 24.1.2, which pulls in `firebase-common` 21.0.0. If your app also uses Cloud Firestore and pins the Firebase BoM, use BoM 33.0.0 or later. Older BoMs resolve a Firestore that duplicates the `com.google.firebase.Timestamp` class and the build fails.
