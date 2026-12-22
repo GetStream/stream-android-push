@@ -88,7 +88,7 @@ public object FirebaseMessagingDelegate {
     val resolvedProviderName = providerName.takeUnless { it.isBlank() } ?: fallbackProviderName
     if (resolvedProviderName == null) {
       // Happens when Firebase calls back before the Firebase push device generator is selected.
-      logger.w { "[registerPushDevice] no provider name yet, so the push device (idType: $idType) is not registered" }
+      logger.d { "[registerPushDevice] no provider name yet, so the push device (idType: $idType) is not registered" }
       return
     }
     val pushDevice = PushDevice(
