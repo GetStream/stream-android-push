@@ -86,6 +86,11 @@ kotlin {
                 api(libs.google.firebase.messaging)
             }
         }
+        getByName("androidUnitTest") {
+            dependencies {
+                implementation(libs.kotlin.test.junit)
+            }
+        }
     }
 
     explicitApi()
