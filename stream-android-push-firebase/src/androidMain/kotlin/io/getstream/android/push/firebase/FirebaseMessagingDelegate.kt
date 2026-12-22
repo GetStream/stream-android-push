@@ -85,18 +85,19 @@ public object FirebaseMessagingDelegate {
   }
 
   private fun registerPushDevice(token: String, providerName: String, idType: PushDeviceIdType?) {
-    (providerName.takeUnless { it.isBlank() } ?: fallbackProviderName)
-      ?.let {
-        PushDevice(
-          token = token,
-          pushProvider = PushProvider.FIREBASE,
-          providerName = it,
-          idType = idType
-        )
-      }
-      ?.let {
-        PushDelegateProvider.delegates.forEach { delegate -> delegate.registerPushDevice(it) }
-      }
+    val resolvedProviderName = providerName.takeUnless { it.isBlank() } ?: fallbackProviderName
+    if (resolvedProviderName == null) {
+      // Happens when Firebase calls back before the Firebase push device generator is selected.
+      logger.w { "[registerPushDevice] no provider name yet, so the push device (idType: $idType) is not registered" }
+      return
+    }
+    val pushDevice = PushDevice(
+      token = token,
+      pushProvider = PushProvider.FIREBASE,
+      providerName = resolvedProviderName,
+      idType = idType
+    )
+    PushDelegateProvider.delegates.forEach { delegate -> delegate.registerPushDevice(pushDevice) }
   }
 
   private fun RemoteMessage.extractMetadata(): Map<String, Any> {
