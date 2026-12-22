@@ -33,7 +33,8 @@ import io.getstream.log.StreamLog
  * When the app turns on Firebase's FID mode (`firebase_messaging_installation_id_enabled`, Firebase Messaging 25.1.0
  * and later), it generates a [PushDevice] with the Firebase Installation ID instead of a registration token. In that
  * mode, the generator does not register the app instance with FCM: keep Firebase's auto-init on, or call
- * `FirebaseMessaging.register()` at app startup.
+ * `FirebaseMessaging.register()` at app startup. It reads the installation ID of the default `FirebaseApp`, and
+ * generates no [PushDevice] when the app has no default `FirebaseApp`.
  *
  * @param firebaseMessaging The [FirebaseMessaging] instance used for retrieving the token.
  * @param providerName The push provider name.
@@ -80,7 +81,13 @@ public class FirebasePushDeviceGenerator @JvmOverloads constructor(
 
   private fun generateInstallationIdPushDevice(onPushDeviceGenerated: (pushDevice: PushDevice) -> Unit) {
     logger.i { "Firebase Installation ID mode is on, getting the installation ID" }
-    FirebaseInstallations.getInstance().id.addOnCompleteListener {
+    val firebaseInstallations = try {
+      FirebaseInstallations.getInstance()
+    } catch (exception: IllegalStateException) {
+      logger.e(exception) { "Error: there is no default FirebaseApp to read the installation ID from" }
+      return
+    }
+    firebaseInstallations.id.addOnCompleteListener {
       if (it.isSuccessful) {
         logger.i { "Firebase returned installation ID successfully" }
         onPushDeviceGenerated(
