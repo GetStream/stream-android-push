@@ -35,7 +35,7 @@ jobs:
             echo "::error file=gradle/wrapper/gradle-wrapper.properties::distributionSha256Sum is missing. Add it with ./gradlew wrapper --gradle-version <version> --gradle-distribution-sha256-sum <sha256>, taking the hash from https://gradle.org/release-checksums/."
             exit 1
           fi
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@a582fc03fa9a51e4447e3dfd53c598addfdf545a # v1.11.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: spotless
@@ -47,7 +47,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@a582fc03fa9a51e4447e3dfd53c598addfdf545a # v1.11.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: API check
@@ -59,7 +59,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@a582fc03fa9a51e4447e3dfd53c598addfdf545a # v1.11.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: Build
@@ -71,7 +71,7 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
+      - uses: GetStream/stream-build-conventions-android/.github/actions/setup-gradle@a582fc03fa9a51e4447e3dfd53c598addfdf545a # v1.11.0
         with:
           cache-read-only: ${{ github.event_name != 'push' || github.ref_name != github.event.repository.default_branch }}
       - name: Unit tests
@@ -88,4 +88,4 @@ jobs:
     if: ${{ !cancelled() && github.event_name == 'push' && github.ref_name == github.event.repository.default_branch }}
     permissions:
       actions: write
-    uses: GetStream/stream-build-conventions-android/.github/workflows/gradle-cache-cleanup.yml@6336450ec63feca7f2f6ff3e4d26a35844832387 # v1.10.0
+    uses: GetStream/stream-build-conventions-android/.github/workflows/gradle-cache-cleanup.yml@a582fc03fa9a51e4447e3dfd53c598addfdf545a # v1.11.0
